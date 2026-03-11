@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # Score a password against a training checkpoint or inference model.
-# Created 2026-02-27 by Jim Taylor and GPT-5.4. Last update 2026-03-09.
+# Updated 2026-03-10. (c) Jim Taylor. MIT License. Non-vibe coding assistance from GPT-5.4.
 
 # Notes:
 #   Trained model for pwnedtop100k is 1,511,264 bytes vs 831,914 bytes for the password list
@@ -11,7 +11,7 @@
 #   num_layers in train.py (line 42)
 #   min_char_freq in train.py (line 47): can shrink vocab a bit
 # No material change to model size:
-#   number of epochs
+#   number of epochs (this mostly affects training time)
 #   batch size
 #   learning rate
 #   number of training passwords, except indirectly via vocab size

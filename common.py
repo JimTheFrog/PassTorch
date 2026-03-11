@@ -1,4 +1,5 @@
 # Shared utilities for the PassTorch scripts
+# Updated 2026-03-01. (c) Jim Taylor. MIT License. Non-vibe coding assistance from GPT-5.4.
 
 from __future__ import annotations
 
@@ -14,10 +15,10 @@ import torch.nn as nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence, pad_sequence
 
 
-PAD_TOKEN = "<PAD>"
-BOS_TOKEN = "<BOS>"
-EOS_TOKEN = "<EOS>"
-UNK_TOKEN = "<UNK>"
+PAD_TOKEN = "<PAD>"   # Padding token used to extend shorter sequences to a common batch length.
+BOS_TOKEN = "<BOS>"   # Beginning-of-sequence token prepended before each password during training/inference.
+EOS_TOKEN = "<EOS>"   # End-of-sequence token appended after each password so the model can learn when to stop.
+UNK_TOKEN = "<UNK>"   # Unknown-character token used when a character is not present in the vocabulary.
 SPECIAL_TOKENS = [PAD_TOKEN, BOS_TOKEN, EOS_TOKEN, UNK_TOKEN]
 
 
@@ -56,7 +57,7 @@ def load_password_records(
     max_len: int = 128,
     limit: int | None = None,
 ) -> list[tuple[str, float]]:
-    """Load password records as (password, weight)."""
+    # Load password records as (password, weight)
     records: list[tuple[str, float]] = []
     path_obj = Path(path)
 

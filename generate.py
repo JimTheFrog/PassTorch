@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # Generate top password guesses from a training checkpoint or inference model.
-# Created 2026-02-27 by Jim Taylor and GPT-5.4. Last update 2026-03-09.
+# Updated 2026-03-10. (c) Jim Taylor. MIT License. Non-vibe coding assistance from GPT-5.4.
 
 
 from __future__ import annotations

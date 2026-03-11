@@ -41,27 +41,21 @@ python -m pip install -r requirements.txt
 
 ## Train
 
-Input list format (one password per line):
-
 ```powershell
 [.venv\Scripts\Activate.ps1\]
 python train.py `
   --train-file "C:\path\to\passwords.txt" `
-  --format list `
+  --format [list | tsv] `
   --training-checkpoint "<training checkpoint output filename>.pt" `
   --epochs 30 `
   --batch-size 512 `
   --min-len 1 `
   --max-len 30
 ```
-For TSV input list format (`password<TAB>weight`):
-
-```
-  --train-file "C:\path\to\passwords.tsv" `
-  --format tsv `
-```
-
 `train.py` builds a character vocabulary from the training data, trains the LSTM model, evaluates on a validation split, and saves the best-scoring model seen during training.
+
+For `--format list`, one password per line.  
+For `--format tsv`, (`password<TAB>weight`), where weight is 0 to 1 (real).
 
 Important training inputs and outputs:
 
@@ -75,6 +69,8 @@ During training, the script prints progress lines such as:
 
 - `epoch=... train_loss=... val_loss=...`
 - `saved training_checkpoint=... inference_model=...`
+
+See PyTorch docs for info about determining training efficiency by monitoring val_loss.
 
 ## Generate Guesses
 
