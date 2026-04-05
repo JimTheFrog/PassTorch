@@ -10,3 +10,15 @@ __pycache__/
 *_guesses.tsv
 
 Command lines.txt
+test/
+find_idioms - old.py
+find_idioms.py
+LSTM vs Transformer discussion.md
+PassTorchNotes.txt
+RunPodPassTorch.priv
+RunPodPassTorch.pub
+test
+test_clean_hash.py
+tune.py
+tune_guess.tsv
+tune_train.tsv
